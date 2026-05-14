@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jejak Arcibs | SMKN 1 Jogonalan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#fff1f2', 100: '#ffe4e6', 200: '#fecdd3', 300: '#fda4af',
+                            400: '#fb7185', 500: '#f43f5e', 600: '#e11d48', 700: '#be123c',
+                            800: '#9f1239', 900: '#881337',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; transition: background-color 0.3s, color 0.3s; }
+        .sidebar-link.active { background-color: #ffe4e6; color: #be123c; border-right: 4px solid #be123c; }
+        .dark .sidebar-link.active { background-color: #881337; color: #fda4af; border-right: 4px solid #f43f5e; }
+        
+        .loader {
+            border: 3px solid #f3f3f3;
+            border-radius: 50%;
+            border-top: 3px solid #be123c;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 transition-colors duration-300">
+
+    <!-- Layar Login -->
+    <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4">
+        <div class="max-w-md w-full bg-white dark:bg-slate-800 rounded-2xl shadow-2xl p-8 border border-slate-200 dark:border-slate-700">
+            <div class="text-center mb-8">
+                <div class="bg-primary-600 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z" />
+                    </svg>
+                </div>
+                <h1 class="text-2xl font-bold text-slate-800 dark:text-white uppercase tracking-tight">Jejak Arcibs</h1>
+                <p class="text-slate-500 dark:text-slate-400">Sistem Praktik Kearsipan Digital<br><span class="font-semibold text-primary-600 dark:text-primary-400">SMKN 1 JOGONALAN</span></p>
+            </div>
+            
+            <form id="loginForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Username</label>
+                    <input type="text" id="username" required class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-xl focus:ring-2 focus:ring-primary-500 outline-none transition dark:text-white" placeholder="administrator / guru">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Password</label>
+                    <input type="password" id="password" required class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-xl focus:ring-2 focus:ring-primary-500 outline-none transition dark:text-white" placeholder="••••••••">
+                </div>
+                <button type="submit" class="w-full bg-primary-600 hover:bg-primary-700 text-white font-bold py-3 rounded-xl shadow-lg transition-all transform active:scale-95">
+                    Masuk Sistem (Online)
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Aplikasi Utama -->
+    <div id="mainApp" class="hidden flex min-h-screen">
+        <aside class="w-64 bg-white dark:bg-slate-800 border-r border-slate-200 dark:border-slate-700 flex flex-col fixed h-full z-10 transition-colors">
+            <div class="p-6 flex items-center gap-3 border-b border-slate-100 dark:border-slate-700">
+                <div class="bg-primary-600 p-1.5 rounded-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z" />
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-bold text-lg text-slate-800 dark:text-white block leading-none">ARC IBS</span>
+                    <span class="text-[10px] text-slate-400 uppercase tracking-widest">SMKN 1 JOGONALAN</span>
+                </div>
+            </div>
+            
+            <nav class="flex-1 p-4 space-y-2 mt-4">
+                <button onclick="showPage('dashboard')" id="nav-dashboard" class="sidebar-link active w-full flex items-center gap-3 px-4 py-3 rounded-xl transition font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700 text-left">
+                    Dashboard
+                </button>
+                <button onclick="showPage('addArchive')" id="nav-addArchive" class="sidebar-link w-full flex items-center gap-3 px-4 py-3 rounded-xl transition font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700 text-left">
+                    Tambah Arsip
+                </button>
+                <button onclick="showPage('listArchive')" id="nav-listArchive" class="sidebar-link w-full flex items-center gap-3 px-4 py-3 rounded-xl transition font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700 text-left">
+                    Data Arsip
+                </button>
+            </nav>
+            
+            <div class="p-4 border-t border-slate-100 dark:border-slate-700 space-y-2">
+                <button onclick="toggleDarkMode()" class="w-full flex items-center justify-between px-4 py-2 bg-slate-100 dark:bg-slate-700 rounded-lg transition-colors">
+                    <span class="text-xs font-bold text-slate-500" id="themeText">Light Mode</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
+                </button>
+                <button onclick="logout()" class="w-full flex items-center gap-3 px-4 py-2 text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition font-bold text-sm">
+                    Keluar
+                </button>
+            </div>
+        </aside>
+
+        <main class="flex-1 ml-64 p-8">
+            <!-- Dashboard -->
+            <section id="page-dashboard" class="page">
+                <div class="flex justify-between items-end mb-8">
+                    <div>
+                        <h2 class="text-3xl font-bold text-slate-800 dark:text-white">Dashboard</h2>
+                        <p class="text-slate-500 dark:text-slate-400 italic">Data Sinkronisasi Cloud Aktif</p>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 border-l-4 border-l-primary-500">
+                        <p class="text-sm font-medium text-slate-500 uppercase">Total Arsip Online</p>
+                        <h3 class="text-4xl font-bold mt-1" id="stat-total">0</h3>
+                    </div>
+                    <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 border-l-4 border-l-emerald-500">
+                        <p class="text-sm font-medium text-slate-500 uppercase">Surat Masuk</p>
+                        <h3 class="text-4xl font-bold mt-1" id="stat-masuk">0</h3>
+                    </div>
+                    <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 border-l-4 border-l-rose-500">
+                        <p class="text-sm font-medium text-slate-500 uppercase">Surat Keluar</p>
+                        <h3 class="text-4xl font-bold mt-1" id="stat-keluar">0</h3>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 shadow-sm p-6">
+                    <h4 class="font-bold text-lg mb-4">Aktivitas Terakhir (Cloud)</h4>
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <tbody id="recentTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Form Tambah -->
+            <section id="page-addArchive" class="page hidden max-w-2xl">
+                <h2 class="text-3xl font-bold mb-8">Tambah Arsip Baru</h2>
+                <div class="bg-white dark:bg-slate-800 p-8 rounded-2xl border border-slate-100 dark:border-slate-700 shadow-sm">
+                    <form id="archiveForm" class="space-y-5">
+                        <input type="text" id="arcTitle" required class="w-full p-3 bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-xl outline-none" placeholder="Judul Arsip">
+                        <div class="grid grid-cols-2 gap-4">
+                            <input type="text" id="arcNumber" required class="w-full p-3 bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-xl outline-none" placeholder="Nomor Surat">
+                            <select id="arcCategory" class="w-full p-3 bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-xl outline-none">
+                                <option value="Surat Masuk">Surat Masuk</option>
+                                <option value="Surat Keluar">Surat Keluar</option>
+                            </select>
+                        </div>
+                        <div class="relative h-32 border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-2xl flex flex-col items-center justify-center bg-slate-50/50 hover:border-primary-500 transition-all">
+                            <input type="file" id="arcFile" accept="application/pdf" onchange="handleFileSelect(this)" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+                            <span class="text-sm text-slate-500" id="fileStatus">Klik pilih PDF (Maks 1MB)</span>
+                        </div>
+                        <button type="submit" id="submitBtn" class="w-full bg-primary-600 hover:bg-primary-700 text-white font-bold py-4 rounded-xl shadow-lg transition disabled:bg-slate-400">
+                            Simpan ke Database Online
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Tabel Data -->
+            <section id="page-listArchive" class="page hidden">
+                <h2 class="text-3xl font-bold mb-8">Data Kearsipan</h2>
+                <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 shadow-sm overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full border-collapse">
+                            <thead class="bg-slate-50 dark:bg-slate-900/50">
+                                <tr class="text-left text-slate-500 text-xs uppercase">
+                                    <th class="p-5">Judul Arsip</th>
+                                    <th class="p-5">Kategori</th>
+                                    <th class="p-5 text-center">Dokumen</th>
+                                    <th class="p-5 text-right">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="archiveTableBody" class="divide-y divide-slate-100 dark:divide-slate-700"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-8 right-8 text-white px-6 py-4 rounded-2xl shadow-2xl transition-all duration-500 transform translate-y-32 opacity-0 z-50"></div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, onSnapshot, deleteDoc, doc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'arcibs-v1';
+
+        let currentUser = null;
+        let selectedFileBase64 = null;
+        let globalArchives = [];
+
+        // Auth Listener
+        const initAuth = async () => {
+            if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                await signInWithCustomToken(auth, __initial_auth_token);
+            } else {
+                await signInAnonymously(auth);
+            }
+        };
+
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                const saved = JSON.parse(localStorage.getItem('arc_user'));
+                if(saved) {
+                    currentUser = saved;
+                    document.getElementById('loginScreen').classList.add('hidden');
+                    document.getElementById('mainApp').classList.remove('hidden');
+                    startListening();
+                }
+            }
+        });
+        initAuth();
+
+        // Login
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const u = document.getElementById('username').value.toLowerCase();
+            const p = document.getElementById('password').value;
+            if ((u === 'administrator' && p === '123456') || (u === 'guru' && p === '654321')) {
+                localStorage.setItem('arc_user', JSON.stringify({ name: u, role: u.toUpperCase() }));
+                location.reload();
+            } else {
+                showToast("Login gagal!", "error");
+            }
+        });
+
+        // Global functions for UI
+        window.showPage = (id) => {
+            document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`page-${id}`).classList.remove('hidden');
+            document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+            document.getElementById(`nav-${id}`).classList.add('active');
+        };
+
+        window.logout = () => { localStorage.removeItem('arc_user'); location.reload(); };
+        window.toggleDarkMode = () => document.documentElement.classList.toggle('dark');
+
+        // File Selection
+        window.handleFileSelect = (input) => {
+            const file = input.files[0];
+            if(file) {
+                if(file.size > 1024 * 1024) {
+                    showToast("Maksimal file 1MB untuk Cloud!", "error");
+                    input.value = ""; return;
+                }
+                const reader = new FileReader();
+                reader.onload = (e) => { selectedFileBase64 = e.target.result; };
+                reader.readAsDataURL(file);
+                document.getElementById('fileStatus').innerText = file.name;
+            }
+        };
+
+        // Submit to Cloud
+        document.getElementById('archiveForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if(!selectedFileBase64) return showToast("Pilih file PDF!", "error");
+
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = true;
+            btn.innerHTML = `<div class="loader"></div> Menyimpan ke Cloud...`;
+
+            try {
+                const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'archives');
+                await addDoc(colRef, {
+                    title: document.getElementById('arcTitle').value,
+                    number: document.getElementById('arcNumber').value,
+                    category: document.getElementById('arcCategory').value,
+                    fileData: selectedFileBase64,
+                    createdAt: serverTimestamp()
+                });
+                showToast("Berhasil disimpan online!");
+                e.target.reset();
+                selectedFileBase64 = null;
+                document.getElementById('fileStatus').innerText = "Klik pilih PDF (Maks 1MB)";
+                showPage('listArchive');
+            } catch (err) {
+                showToast("Gagal simpan online", "error");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = "Simpan ke Database Online";
+            }
+        });
+
+        // Listen for data
+        function startListening() {
+            const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'archives');
+            onSnapshot(colRef, (snap) => {
+                const list = [];
+                snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+                // Sort by newest
+                list.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+                globalArchives = list;
+                renderAll();
+            }, (err) => showToast("Koneksi database terputus", "error"));
+        }
+
+        function renderAll() {
+            // Stats
+            document.getElementById('stat-total').innerText = globalArchives.length;
+            document.getElementById('stat-masuk').innerText = globalArchives.filter(a => a.category === 'Surat Masuk').length;
+            document.getElementById('stat-keluar').innerText = globalArchives.filter(a => a.category === 'Surat Keluar').length;
+
+            // List Table
+            const tbody = document.getElementById('archiveTableBody');
+            tbody.innerHTML = globalArchives.map(a => `
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                    <td class="p-5 font-bold">${a.title}</td>
+                    <td class="p-5">
+                        <span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase ${a.category === 'Surat Masuk' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">
+                            ${a.category}
+                        </span>
+                    </td>
+                    <td class="p-5 text-center">
+                        <button onclick="openPdfCloud('${a.id}')" class="bg-primary-600 text-white px-4 py-2 rounded-xl text-xs font-bold hover:bg-primary-700">Lihat PDF</button>
+                    </td>
+                    <td class="p-5 text-right">
+                        <button onclick="deleteDocCloud('${a.id}')" class="text-rose-500 hover:text-rose-700 font-bold text-xs">Hapus</button>
+                    </td>
+                </tr>
+            `).join('');
+
+            // Recent Table
+            const recent = document.getElementById('recentTable');
+            recent.innerHTML = globalArchives.slice(0, 5).map(a => `
+                <tr class="text-sm border-b border-slate-50 dark:border-slate-700/50">
+                    <td class="py-4 font-medium">${a.title}</td>
+                    <td class="py-4 text-xs font-bold ${a.category === 'Surat Masuk' ? 'text-emerald-500' : 'text-rose-500'} uppercase">${a.category}</td>
+                </tr>
+            `).join('');
+        }
+
+        window.openPdfCloud = (id) => {
+            const arc = globalArchives.find(a => a.id === id);
+            if(arc) {
+                const win = window.open();
+                win.document.write(`<title>${arc.title}</title><body style="margin:0"><iframe src="${arc.fileData}" frameborder="0" style="width:100%;height:100vh"></iframe></body>`);
+            }
+        };
+
+        window.deleteDocCloud = async (id) => {
+            if(confirm("Hapus data dari sistem online?")) {
+                try {
+                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'archives', id));
+                    showToast("Data terhapus.");
+                } catch(e) { showToast("Gagal hapus", "error"); }
+            }
+        };
+
+        function showToast(msg, type="success") {
+            const t = document.getElementById('toast');
+            t.innerText = msg;
+            t.className = `fixed bottom-8 right-8 text-white px-6 py-4 rounded-2xl shadow-2xl transition-all duration-500 transform z-50 ${type==='success'?'bg-primary-600':'bg-red-600'}`;
+            t.classList.remove('translate-y-32', 'opacity-0');
+            setTimeout(() => t.classList.add('translate-y-32', 'opacity-0'), 3000);
+        }
+    </script>
+</body>
+</html>
